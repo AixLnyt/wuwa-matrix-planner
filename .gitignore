@@ -1,0 +1,27 @@
+# Local handoff notes (kept in the ZIP only, not published)
+docs/HANDOFF.md
+docs/HANDOFF.en.md
+docs/HANDOFF.zh-CN.md
+
+# Node / Tauri
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+
+# Flutter
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Signing keys and env files (updater)
+*.key
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
