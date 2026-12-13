@@ -96,9 +96,10 @@ The in-game notice for the current season is the final word. Only the points the
 
 - Two modes: Stability Accords allows up to 3 teams. Singularity Expansion has no team cap and works as a relay for score
 - 3 characters per team, and each team picks one Power Circuit (Enhancement) before the fight
-- Vigor does not recover. Once a character is used up they can't deploy again, so a core support can't go into every team
+- Each deployment costs a Resonator 1 vigor, and at 0 they can't deploy. It resets at the next stage, which comes with a version update. Stability Accords and Singularity Expansion count vigor independently. That's why a core support can't go into every team
 - Enemies appear in a fixed order, each with fixed elemental resistances
-- Gear and Echoes can't be shared across teams
+- The same weapon or Echo can't be used by two different Resonators
+- Template characters are used: level, weapon, and Echoes are fixed, and the Resonance Chain count is inherited from your own character, so all you need to know is which characters you own
 - Enhancements, enemies, resistances, and character boosts change every season, so the data has to follow the version
 
 ## Features and progress
@@ -106,10 +107,13 @@ The in-game notice for the current season is the final word. Only the points the
 | Stage | What | Status |
 |---|---|---|
 | v0.1 | Roster, drag-and-drop teams, automatic vigor count (Windows and web share the front end) | Planned |
-| v0.2 | Current season data: Enhancements, enemies, resistances, rounds, vigor allowances | Planned |
+| v0.2 | Current season data: Enhancements, enemies, resistances, rounds, plus a preview of the next stage once its data appears but before it goes live | Planned |
 | v0.3 | Local save, JSON export/import, multiple languages | Planned |
 | v0.4 | Floating window (Windows, desktop web), update prompts | Planned |
 | v0.5 | Android app (Flutter) with overlay window and update prompts | Planned |
+| v0.6 | Version data service (backend): scrapes nanoka on a schedule and serves the cleaned data through an API | Planned |
+| v0.7 | Shareable team links | Planned |
+| v0.8 | Popular teams leaderboard | Planned |
 | Later | iOS app (no overlay), team suggestions, screenshot scan of your roster (processed locally) | If needed |
 
 This table gets updated as each stage lands.
@@ -143,16 +147,21 @@ This is the current draft and may change during implementation.
 Rules are treated as swappable configuration instead of being hard-coded into the UI, so a rule change in a new season only needs a config change. The assumptions for now:
 
 - Each character has a vigor allowance, each deployment costs 1, and an empty character can't deploy again
-- By default most characters have an allowance of 1 and universal supports have 2 (so they can join up to 2 teams)
-- A season can also name extra characters with an allowance of 2, so allowances are read from the season data instead of being hard-coded
+- Once the allowance is used up, the character can't deploy for the rest of the stage, and it resets when the next stage starts with a version update
+- Stability Accords and Singularity Expansion count vigor independently, so a plan belongs to one mode
+- By default the designated healers (a short hand-kept list, currently six characters) have an allowance of 2 and everyone else has 1, and the list needs updating when a new healer arrives
+- Each stage has one "Emergency Agent" character with +1 vigor, read from the current stage's data
+- Individual characters can be adjusted by hand, going by the ⚡ number on the in-game character select screen
 - Checks: team isn't 3 characters, duplicate character in a team, character over their allowance, team without an Enhancement
 
-The sources don't fully agree on how vigor works, so **this will be checked against the in-game character select screen before implementation**, including whether vigor is shared across the whole cycle or counted separately per mode. Violations are highlighted in red but never block your actions.
+These rules follow the in-game description for 3.5 to 3.8 and may change in 4.0, so they live in configuration instead of being hard-coded. Violations are highlighted in red but never block your actions.
 
 ### Data sources and model
 
 - Season data (seasons, Enhancements, enemies and their order, resistances, character boosts) is read from the JSON on [nanoka.cc](https://nanoka.cc), then cached locally so the last data still works offline
-- Actual fields follow nanoka's JSON, and a field mapping table will be added once confirmed
+- The field mapping is in [spec/nanoka-data.md](spec/nanoka-data.md)
+- Which stage is current comes from the live version in nanoka's `manifest.json`. The data sometimes already includes the next stage before it goes live, and that can be previewed
+- nanoka's index only lists Simplified Chinese, English, Korean, and Japanese, with no Traditional Chinese, so where Traditional Chinese text comes from is still being worked out
 - Enhancements come as a block of description text with no structured tags, so a separate table will track which team archetype each Enhancement suits
 - Characters are identified by ID, and names follow the data language
 
@@ -191,15 +200,17 @@ flowchart TB
 ```
 
 - The rules layer is pure functions: roster, teams, and rules in, remaining vigor and a violation list out. That makes it easy to test on its own
-- In the Windows installer, fetching and caching live on the Rust side of Tauri, so the UI never talks to the network directly
-- Your roster and teams stay on your machine and are never uploaded
+- nanoka's JSON allows cross-origin reads, so the web version and the Windows installer share the same front-end code for fetching, and cache the data locally
+- The front end is React and TypeScript, starting from Tauri's React + TypeScript template
+- Your roster and teams stay on your machine and are not uploaded by default
+- A backend is still being planned: a version data service, shareable links, and a popular-teams leaderboard. See [spec/backend.md](spec/backend.md)
 
 ### Keeping two codebases in line
 
 The web and Windows versions use TypeScript and the Flutter app uses Dart, so the rules logic is written twice. To keep both sides from drifting apart:
 
-- The rules are written down once as a spec
-- A set of JSON test data goes with it (input roster and teams, plus the expected remaining vigor and violation list)
+- The rules are written down once as a spec: [spec/rules.md](spec/rules.md)
+- A set of JSON test data goes with it (input roster and teams, plus the expected remaining vigor and violation list): [spec/fixtures/](spec/fixtures/)
 - Both sides run the same test data, and it's updated together whenever the rules change
 
 ## How it differs from other projects
@@ -213,6 +224,7 @@ Planners for Endstate Matrix already exist. These are the ones I found. The deta
 | [Convene Atlas](https://www.conveneatlas.com/) | Web | Finds the largest set of teams with no shared character from a curated team library, with a vigor toggle. Ranking uses editorial ratings, not simulated damage |
 | [wuwa-team-planner](https://github.com/vigorousyd168/wuwa-team-planner) | Open source, local web page | Drag-and-drop teams, per-team notes and scores, the "supports can join 2 teams" check, boss and round comparison, saved in localStorage, Simplified Chinese UI |
 | [A planner shared on Dcard](https://www.dcard.tw/f/wutheringwaves/p/261469312) | Web | Traditional Chinese first, synergy-based team suggestions, build-readiness calculation, drag-and-drop, export. I only saw the post summary |
+| [TH.GL team builder](https://wuthering.th.gl/zh-TW/team-builder) | Web | Has a Traditional Chinese UI. I only saw it in the site menu and haven't opened it, so its features are unknown |
 
 What this project wants to do differently:
 
@@ -232,7 +244,7 @@ If you need a working planner today, any of the ones above is more complete than
 ## FAQ
 
 **Does it upload my roster?**
-No. Your roster and teams are saved locally. The only network use is fetching the current season data.
+Not by default. Your roster and teams are saved locally, and the only network use is fetching the current season data. If sharing is added later, only the team you choose to share is uploaded, with no account needed, and your list of owned characters is never uploaded.
 
 **Can I get banned for using it?**
 The tool doesn't connect to the game and doesn't read game files or memory. It only reads public data. I can't speak for how the publisher treats third-party tools, so judge that yourself. I also haven't checked the floating window on top of the game.
@@ -272,6 +284,7 @@ See [CHANGELOG.en.md](CHANGELOG.en.md).
 
 - [nanoka.cc](https://nanoka.cc) (primary)
 - [encore.moe](https://encore.moe) (fallback)
+- [TH.GL](https://wuthering.th.gl/zh-TW) (reference for Traditional Chinese terms)
 
 Character portraits and icons belong to Kuro Games.
 

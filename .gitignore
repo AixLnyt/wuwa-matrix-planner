@@ -1,7 +1,5 @@
 # Local handoff notes (kept in the ZIP only, not published)
-docs/HANDOFF.md
-docs/HANDOFF.en.md
-docs/HANDOFF.zh-CN.md
+docs/HANDOFF*.md
 
 # Node / Tauri
 node_modules/

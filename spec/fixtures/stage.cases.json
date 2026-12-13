@@ -1,0 +1,378 @@
+{
+  "schema": "wuwa-matrix-planner/fixtures/stage@0",
+  "description": "選出當期的測試資料。索引結構照 newtower.json，內容是虛構的簡化版。每個玩法在 ids 裡用 stability、singularity 表示。 抓資料的版本：當期用 live，下一期用 latest（頂層的 latest）。",
+  "versionOrder": [
+    "3.0",
+    "3.1",
+    "3.2",
+    "3.3",
+    "3.4",
+    "3.5",
+    "3.6",
+    "3.7",
+    "3.8",
+    "4.0"
+  ],
+  "index": {
+    "1": {
+      "name": {
+        "en": "Stability Accords"
+      },
+      "cycle": {
+        "id": 1
+      }
+    },
+    "2": {
+      "name": {
+        "en": "Singularity Expansion"
+      },
+      "cycle": {
+        "id": 1
+      }
+    },
+    "3": {
+      "name": {
+        "en": "Stability Accords"
+      },
+      "cycle": {
+        "id": 2
+      }
+    },
+    "4": {
+      "name": {
+        "en": "Singularity Expansion"
+      },
+      "cycle": {
+        "id": 2
+      }
+    },
+    "5": {
+      "name": {
+        "en": "Stability Accords"
+      },
+      "cycle": {
+        "id": 3
+      },
+      "season": {
+        "id": 1,
+        "start_version_id": "3.2",
+        "end_version_id": "3.4"
+      }
+    },
+    "6": {
+      "name": {
+        "en": "Singularity Expansion"
+      },
+      "cycle": {
+        "id": 3
+      },
+      "season": {
+        "id": 1,
+        "start_version_id": "3.2",
+        "end_version_id": "3.4"
+      }
+    },
+    "7": {
+      "name": {
+        "en": "Stability Accords"
+      },
+      "cycle": {
+        "id": 4
+      },
+      "season": {
+        "id": 1,
+        "start_version_id": "3.2",
+        "end_version_id": "3.4"
+      }
+    },
+    "8": {
+      "name": {
+        "en": "Singularity Expansion"
+      },
+      "cycle": {
+        "id": 4
+      },
+      "season": {
+        "id": 1,
+        "start_version_id": "3.2",
+        "end_version_id": "3.4"
+      }
+    },
+    "9": {
+      "name": {
+        "en": "Stability Accords"
+      },
+      "cycle": {
+        "id": 5
+      },
+      "season": {
+        "id": 1,
+        "start_version_id": "3.2",
+        "end_version_id": "3.4"
+      }
+    },
+    "10": {
+      "name": {
+        "en": "Singularity Expansion"
+      },
+      "cycle": {
+        "id": 5
+      },
+      "season": {
+        "id": 1,
+        "start_version_id": "3.2",
+        "end_version_id": "3.4"
+      }
+    },
+    "11": {
+      "name": {
+        "en": "Stability Accords"
+      },
+      "cycle": {
+        "id": 6
+      },
+      "season": {
+        "id": 2,
+        "start_version_id": "3.5",
+        "end_version_id": "3.8"
+      }
+    },
+    "12": {
+      "name": {
+        "en": "Singularity Expansion"
+      },
+      "cycle": {
+        "id": 6
+      },
+      "season": {
+        "id": 2,
+        "start_version_id": "3.5",
+        "end_version_id": "3.8"
+      }
+    },
+    "13": {
+      "name": {
+        "en": "Stability Accords"
+      },
+      "cycle": {
+        "id": 7
+      },
+      "season": {
+        "id": 2,
+        "start_version_id": "3.5",
+        "end_version_id": "3.8"
+      }
+    },
+    "14": {
+      "name": {
+        "en": "Singularity Expansion"
+      },
+      "cycle": {
+        "id": 7
+      },
+      "season": {
+        "id": 2,
+        "start_version_id": "3.5",
+        "end_version_id": "3.8"
+      }
+    },
+    "15": {
+      "name": {
+        "en": "Stability Accords"
+      },
+      "cycle": {
+        "id": 8
+      },
+      "season": {
+        "id": 2,
+        "start_version_id": "3.5",
+        "end_version_id": "3.8"
+      }
+    },
+    "16": {
+      "name": {
+        "en": "Singularity Expansion"
+      },
+      "cycle": {
+        "id": 8
+      },
+      "season": {
+        "id": 2,
+        "start_version_id": "3.5",
+        "end_version_id": "3.8"
+      }
+    },
+    "17": {
+      "name": {
+        "en": "Stability Accords"
+      },
+      "cycle": {
+        "id": 9
+      },
+      "season": {
+        "id": 2,
+        "start_version_id": "3.5",
+        "end_version_id": "3.8"
+      }
+    },
+    "18": {
+      "name": {
+        "en": "Singularity Expansion"
+      },
+      "cycle": {
+        "id": 9
+      },
+      "season": {
+        "id": 2,
+        "start_version_id": "3.5",
+        "end_version_id": "3.8"
+      }
+    },
+    "19": {
+      "name": {
+        "en": "Stability Accords"
+      },
+      "cycle": {
+        "id": 10
+      }
+    },
+    "20": {
+      "name": {
+        "en": "Singularity Expansion"
+      },
+      "cycle": {
+        "id": 10
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "live-3.8",
+      "live": "3.8",
+      "note": "S2 最後一期，對照真實資料正好是 17、18 號。下一期（第 10 期）還沒有賽季資訊。",
+      "expected": {
+        "current": {
+          "seasonId": 2,
+          "cycleId": 9,
+          "ids": {
+            "stability": "17",
+            "singularity": "18"
+          },
+          "version": "3.8"
+        },
+        "next": {
+          "cycleId": 10,
+          "hasSeason": false,
+          "ids": {
+            "stability": "19",
+            "singularity": "20"
+          },
+          "version": "4.0.0+2"
+        }
+      }
+    },
+    {
+      "id": "live-3.5",
+      "live": "3.5",
+      "note": "S2 第一期。",
+      "expected": {
+        "current": {
+          "seasonId": 2,
+          "cycleId": 6,
+          "ids": {
+            "stability": "11",
+            "singularity": "12"
+          },
+          "version": "3.5"
+        },
+        "next": {
+          "cycleId": 7,
+          "hasSeason": true,
+          "ids": {
+            "stability": "13",
+            "singularity": "14"
+          },
+          "version": "4.0.0+2"
+        }
+      }
+    },
+    {
+      "id": "live-3.2",
+      "live": "3.2",
+      "note": "S1 第一期。",
+      "expected": {
+        "current": {
+          "seasonId": 1,
+          "cycleId": 3,
+          "ids": {
+            "stability": "5",
+            "singularity": "6"
+          },
+          "version": "3.2"
+        },
+        "next": {
+          "cycleId": 4,
+          "hasSeason": true,
+          "ids": {
+            "stability": "7",
+            "singularity": "8"
+          },
+          "version": "4.0.0+2"
+        }
+      }
+    },
+    {
+      "id": "live-3.4",
+      "live": "3.4",
+      "note": "S1 最後一期，下一期是 S2 的第一期。",
+      "expected": {
+        "current": {
+          "seasonId": 1,
+          "cycleId": 5,
+          "ids": {
+            "stability": "9",
+            "singularity": "10"
+          },
+          "version": "3.4"
+        },
+        "next": {
+          "cycleId": 6,
+          "hasSeason": true,
+          "ids": {
+            "stability": "11",
+            "singularity": "12"
+          },
+          "version": "4.0.0+2"
+        }
+      }
+    },
+    {
+      "id": "live-3.1",
+      "live": "3.1",
+      "note": "試行階段沒有賽季，選不出當期。",
+      "expected": {
+        "current": null,
+        "next": null
+      }
+    },
+    {
+      "id": "live-4.0",
+      "live": "4.0",
+      "note": "沒有賽季涵蓋 4.0，選不出當期。",
+      "expected": {
+        "current": null,
+        "next": null
+      }
+    },
+    {
+      "id": "live-unknown",
+      "live": "9.9",
+      "note": "版本清單裡沒有的版本，選不出當期。",
+      "expected": {
+        "current": null,
+        "next": null
+      }
+    }
+  ],
+  "latest": "4.0.0+2"
+}

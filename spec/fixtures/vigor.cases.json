@@ -1,0 +1,678 @@
+{
+  "schema": "wuwa-matrix-planner/fixtures/vigor@0",
+  "description": "疲勞值與隊伍檢查的測試資料。角色與增幅 ID 都是虛構的。每個案例的 input 會和最上層的 season、characters 合併，案例裡的 season 只覆蓋有寫的欄位。",
+  "season": {
+    "mode": "singularity",
+    "teamLimit": 0,
+    "enhancementIds": [
+      "e1",
+      "e2"
+    ]
+  },
+  "characters": [
+    {
+      "id": "dps-a",
+      "vigor": 1
+    },
+    {
+      "id": "dps-b",
+      "vigor": 1
+    },
+    {
+      "id": "dps-c",
+      "vigor": 1
+    },
+    {
+      "id": "dps-d",
+      "vigor": 1
+    },
+    {
+      "id": "sub-a",
+      "vigor": 1
+    },
+    {
+      "id": "sub-b",
+      "vigor": 1
+    },
+    {
+      "id": "sup-a",
+      "vigor": 2
+    },
+    {
+      "id": "sup-b",
+      "vigor": 2
+    },
+    {
+      "id": "extra-a",
+      "vigor": 2
+    }
+  ],
+  "cases": [
+    {
+      "id": "basic-two-teams",
+      "status": "confirmed",
+      "note": "兩支隊伍互不重複，沒有違規。每次出戰消耗 1 點。",
+      "input": {
+        "teams": [
+          {
+            "enhancementId": "e1",
+            "members": [
+              "dps-a",
+              "sub-a",
+              "sup-a"
+            ]
+          },
+          {
+            "enhancementId": "e2",
+            "members": [
+              "dps-b",
+              "sub-b",
+              "sup-b"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "remaining": {
+          "dps-a": 0,
+          "dps-b": 0,
+          "dps-c": 1,
+          "dps-d": 1,
+          "sub-a": 0,
+          "sub-b": 0,
+          "sup-a": 1,
+          "sup-b": 1,
+          "extra-a": 2
+        },
+        "violations": []
+      }
+    },
+    {
+      "id": "support-in-two-teams",
+      "status": "confirmed",
+      "note": "額度 2 的角色（遊戲內顯示 ⚡2）可以進兩隊。",
+      "input": {
+        "teams": [
+          {
+            "enhancementId": "e1",
+            "members": [
+              "dps-a",
+              "sub-a",
+              "sup-a"
+            ]
+          },
+          {
+            "enhancementId": "e2",
+            "members": [
+              "dps-b",
+              "sub-b",
+              "sup-a"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "remaining": {
+          "dps-a": 0,
+          "dps-b": 0,
+          "dps-c": 1,
+          "dps-d": 1,
+          "sub-a": 0,
+          "sub-b": 0,
+          "sup-a": 0,
+          "sup-b": 2,
+          "extra-a": 2
+        },
+        "violations": []
+      }
+    },
+    {
+      "id": "vigor-exceeded-normal",
+      "status": "confirmed",
+      "note": "額度 1 的角色進第二隊，第二隊違規（歸零就不能出戰）。",
+      "input": {
+        "teams": [
+          {
+            "enhancementId": "e1",
+            "members": [
+              "dps-a",
+              "sub-a",
+              "sup-a"
+            ]
+          },
+          {
+            "enhancementId": "e2",
+            "members": [
+              "dps-a",
+              "sub-b",
+              "sup-b"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "remaining": {
+          "dps-a": -1,
+          "dps-b": 1,
+          "dps-c": 1,
+          "dps-d": 1,
+          "sub-a": 0,
+          "sub-b": 0,
+          "sup-a": 1,
+          "sup-b": 1,
+          "extra-a": 2
+        },
+        "violations": [
+          {
+            "code": "VIGOR_EXCEEDED",
+            "severity": "error",
+            "teamIndex": 1,
+            "characterId": "dps-a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vigor-exceeded-support",
+      "status": "confirmed",
+      "note": "額度 2 的角色進第三隊，第三隊違規。",
+      "input": {
+        "teams": [
+          {
+            "enhancementId": "e1",
+            "members": [
+              "dps-a",
+              "sub-a",
+              "sup-a"
+            ]
+          },
+          {
+            "enhancementId": "e2",
+            "members": [
+              "dps-b",
+              "sub-b",
+              "sup-a"
+            ]
+          },
+          {
+            "enhancementId": "e1",
+            "members": [
+              "dps-c",
+              "extra-a",
+              "sup-a"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "remaining": {
+          "dps-a": 0,
+          "dps-b": 0,
+          "dps-c": 0,
+          "dps-d": 1,
+          "sub-a": 0,
+          "sub-b": 0,
+          "sup-a": -1,
+          "sup-b": 2,
+          "extra-a": 1
+        },
+        "violations": [
+          {
+            "code": "VIGOR_EXCEEDED",
+            "severity": "error",
+            "teamIndex": 2,
+            "characterId": "sup-a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "manual-override-vigor",
+      "status": "assumption",
+      "note": "資料層可以手動把某個角色調成 2 點，規則計算只看最後的額度，所以這個角色可以進兩隊。",
+      "input": {
+        "teams": [
+          {
+            "enhancementId": "e1",
+            "members": [
+              "dps-a",
+              "extra-a",
+              "sup-a"
+            ]
+          },
+          {
+            "enhancementId": "e2",
+            "members": [
+              "dps-b",
+              "extra-a",
+              "sup-b"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "remaining": {
+          "dps-a": 0,
+          "dps-b": 0,
+          "dps-c": 1,
+          "dps-d": 1,
+          "sub-a": 1,
+          "sub-b": 1,
+          "sup-a": 1,
+          "sup-b": 1,
+          "extra-a": 0
+        },
+        "violations": []
+      }
+    },
+    {
+      "id": "team-size",
+      "status": "confirmed",
+      "note": "隊伍只有 2 人，遊戲要求上陣三位。",
+      "input": {
+        "teams": [
+          {
+            "enhancementId": "e1",
+            "members": [
+              "dps-a",
+              "sub-a"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "remaining": {
+          "dps-a": 0,
+          "dps-b": 1,
+          "dps-c": 1,
+          "dps-d": 1,
+          "sub-a": 0,
+          "sub-b": 1,
+          "sup-a": 2,
+          "sup-b": 2,
+          "extra-a": 2
+        },
+        "violations": [
+          {
+            "code": "TEAM_SIZE",
+            "severity": "error",
+            "teamIndex": 0,
+            "characterId": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "duplicate-in-team",
+      "status": "assumption",
+      "note": "同隊重複角色，重複的只算一次疲勞值。",
+      "input": {
+        "teams": [
+          {
+            "enhancementId": "e1",
+            "members": [
+              "dps-a",
+              "dps-a",
+              "sub-a"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "remaining": {
+          "dps-a": 0,
+          "dps-b": 1,
+          "dps-c": 1,
+          "dps-d": 1,
+          "sub-a": 0,
+          "sub-b": 1,
+          "sup-a": 2,
+          "sup-b": 2,
+          "extra-a": 2
+        },
+        "violations": [
+          {
+            "code": "DUPLICATE_IN_TEAM",
+            "severity": "error",
+            "teamIndex": 0,
+            "characterId": "dps-a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "not-owned",
+      "status": "assumption",
+      "note": "隊伍裡有沒勾選擁有的角色，疲勞值仍照常計算。",
+      "input": {
+        "roster": {
+          "owned": [
+            "dps-a",
+            "dps-b",
+            "dps-c",
+            "dps-d",
+            "sub-a",
+            "sub-b",
+            "sup-a",
+            "extra-a"
+          ]
+        },
+        "teams": [
+          {
+            "enhancementId": "e1",
+            "members": [
+              "dps-a",
+              "sub-a",
+              "sup-b"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "remaining": {
+          "dps-a": 0,
+          "dps-b": 1,
+          "dps-c": 1,
+          "dps-d": 1,
+          "sub-a": 0,
+          "sub-b": 1,
+          "sup-a": 2,
+          "sup-b": 1,
+          "extra-a": 2
+        },
+        "violations": [
+          {
+            "code": "NOT_OWNED",
+            "severity": "error",
+            "teamIndex": 0,
+            "characterId": "sup-b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "no-enhancement",
+      "status": "assumption",
+      "note": "隊伍沒選增幅，只是警告。",
+      "input": {
+        "teams": [
+          {
+            "enhancementId": null,
+            "members": [
+              "dps-a",
+              "sub-a",
+              "sup-a"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "remaining": {
+          "dps-a": 0,
+          "dps-b": 1,
+          "dps-c": 1,
+          "dps-d": 1,
+          "sub-a": 0,
+          "sub-b": 1,
+          "sup-a": 1,
+          "sup-b": 2,
+          "extra-a": 2
+        },
+        "violations": [
+          {
+            "code": "NO_ENHANCEMENT",
+            "severity": "warning",
+            "teamIndex": 0,
+            "characterId": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "unknown-enhancement",
+      "status": "assumption",
+      "note": "選了這一期不存在的增幅。",
+      "input": {
+        "teams": [
+          {
+            "enhancementId": "e9",
+            "members": [
+              "dps-a",
+              "sub-a",
+              "sup-a"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "remaining": {
+          "dps-a": 0,
+          "dps-b": 1,
+          "dps-c": 1,
+          "dps-d": 1,
+          "sub-a": 0,
+          "sub-b": 1,
+          "sup-a": 1,
+          "sup-b": 2,
+          "extra-a": 2
+        },
+        "violations": [
+          {
+            "code": "UNKNOWN_ENHANCEMENT",
+            "severity": "error",
+            "teamIndex": 0,
+            "characterId": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "unknown-character",
+      "status": "assumption",
+      "note": "隊伍裡有資料裡找不到的角色，只回報未知角色，不做其他檢查。",
+      "input": {
+        "teams": [
+          {
+            "enhancementId": "e1",
+            "members": [
+              "dps-a",
+              "ghost",
+              "sub-a"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "remaining": {
+          "dps-a": 0,
+          "dps-b": 1,
+          "dps-c": 1,
+          "dps-d": 1,
+          "sub-a": 0,
+          "sub-b": 1,
+          "sup-a": 2,
+          "sup-b": 2,
+          "extra-a": 2
+        },
+        "violations": [
+          {
+            "code": "UNKNOWN_CHARACTER",
+            "severity": "error",
+            "teamIndex": 0,
+            "characterId": "ghost"
+          }
+        ]
+      }
+    },
+    {
+      "id": "team-limit-exceeded",
+      "status": "confirmed",
+      "note": "穩態協議最多 3 隊，超出的第 4 隊違規。",
+      "input": {
+        "season": {
+          "mode": "stability",
+          "teamLimit": 3
+        },
+        "teams": [
+          {
+            "enhancementId": "e1",
+            "members": [
+              "dps-a",
+              "sub-a",
+              "sup-a"
+            ]
+          },
+          {
+            "enhancementId": "e2",
+            "members": [
+              "dps-b",
+              "sub-b",
+              "sup-a"
+            ]
+          },
+          {
+            "enhancementId": "e1",
+            "members": [
+              "dps-c",
+              "extra-a",
+              "sup-b"
+            ]
+          },
+          {
+            "enhancementId": "e2",
+            "members": [
+              "dps-d",
+              "extra-a",
+              "sup-b"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "remaining": {
+          "dps-a": 0,
+          "dps-b": 0,
+          "dps-c": 0,
+          "dps-d": 0,
+          "sub-a": 0,
+          "sub-b": 0,
+          "sup-a": 0,
+          "sup-b": 0,
+          "extra-a": 0
+        },
+        "violations": [
+          {
+            "code": "TEAM_LIMIT_EXCEEDED",
+            "severity": "error",
+            "teamIndex": 3,
+            "characterId": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "singularity-unlimited",
+      "status": "confirmed",
+      "note": "奇點擴張不限隊數，同樣四隊沒有違規。",
+      "input": {
+        "teams": [
+          {
+            "enhancementId": "e1",
+            "members": [
+              "dps-a",
+              "sub-a",
+              "sup-a"
+            ]
+          },
+          {
+            "enhancementId": "e2",
+            "members": [
+              "dps-b",
+              "sub-b",
+              "sup-a"
+            ]
+          },
+          {
+            "enhancementId": "e1",
+            "members": [
+              "dps-c",
+              "extra-a",
+              "sup-b"
+            ]
+          },
+          {
+            "enhancementId": "e2",
+            "members": [
+              "dps-d",
+              "extra-a",
+              "sup-b"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "remaining": {
+          "dps-a": 0,
+          "dps-b": 0,
+          "dps-c": 0,
+          "dps-d": 0,
+          "sub-a": 0,
+          "sub-b": 0,
+          "sup-a": 0,
+          "sup-b": 0,
+          "extra-a": 0
+        },
+        "violations": []
+      }
+    },
+    {
+      "id": "multiple-violations-order",
+      "status": "assumption",
+      "note": "同一隊有多個違規時，依代碼的字元順序排列。",
+      "input": {
+        "teams": [
+          {
+            "enhancementId": null,
+            "members": [
+              "dps-a",
+              "dps-a"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "remaining": {
+          "dps-a": 0,
+          "dps-b": 1,
+          "dps-c": 1,
+          "dps-d": 1,
+          "sub-a": 1,
+          "sub-b": 1,
+          "sup-a": 2,
+          "sup-b": 2,
+          "extra-a": 2
+        },
+        "violations": [
+          {
+            "code": "DUPLICATE_IN_TEAM",
+            "severity": "error",
+            "teamIndex": 0,
+            "characterId": "dps-a"
+          },
+          {
+            "code": "NO_ENHANCEMENT",
+            "severity": "warning",
+            "teamIndex": 0,
+            "characterId": null
+          },
+          {
+            "code": "TEAM_SIZE",
+            "severity": "error",
+            "teamIndex": 0,
+            "characterId": null
+          }
+        ]
+      }
+    }
+  ]
+}

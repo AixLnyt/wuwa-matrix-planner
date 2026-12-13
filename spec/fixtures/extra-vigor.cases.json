@@ -1,0 +1,115 @@
+{
+  "schema": "wuwa-matrix-planner/fixtures/extra-vigor@0",
+  "description": "階段限定額外疲勞值的讀法，只在使用者決定採用時才用。角色 ID 與說明文字都是虛構的，格式照 newtower 的 roles。額外加幾點資料沒寫，這裡只測哪些角色符合。",
+  "cases": [
+    {
+      "id": "match-current-stage",
+      "note": "限定的賽季與階段和當期一樣，這個角色算。",
+      "input": {
+        "seasonTag": "S2",
+        "ordinal": 4,
+        "roles": {
+          "r1": {
+            "6": {
+              "desc": "角色拥有额外疲劳值<color=Highlight>（限S2第4阶段）</color>。",
+              "param": []
+            }
+          },
+          "r2": {
+            "6": {
+              "desc": "角色最终伤害提升{0}。",
+              "param": [
+                "25%"
+              ]
+            }
+          }
+        }
+      },
+      "expected": [
+        "r1"
+      ],
+      "status": "assumption"
+    },
+    {
+      "id": "other-season",
+      "note": "當期是 S3 第 4 階段，S2 的限定不算。",
+      "input": {
+        "seasonTag": "S3",
+        "ordinal": 4,
+        "roles": {
+          "r1": {
+            "6": {
+              "desc": "角色拥有额外疲劳值<color=Highlight>（限S2第4阶段）</color>。",
+              "param": []
+            }
+          }
+        }
+      },
+      "expected": [],
+      "status": "assumption"
+    },
+    {
+      "id": "other-stage",
+      "note": "當期是 S2 第 3 階段，第 4 階段的限定還沒到。",
+      "input": {
+        "seasonTag": "S2",
+        "ordinal": 3,
+        "roles": {
+          "r1": {
+            "6": {
+              "desc": "角色拥有额外疲劳值<color=Highlight>（限S2第4阶段）</color>。",
+              "param": []
+            }
+          }
+        }
+      },
+      "expected": [],
+      "status": "assumption"
+    },
+    {
+      "id": "no-limit-marker",
+      "note": "沒寫限定哪個階段，不知道怎麼算，不處理。",
+      "input": {
+        "seasonTag": "S2",
+        "ordinal": 4,
+        "roles": {
+          "r1": {
+            "6": {
+              "desc": "角色拥有额外疲劳值。",
+              "param": []
+            }
+          }
+        }
+      },
+      "expected": [],
+      "status": "assumption"
+    },
+    {
+      "id": "two-characters",
+      "note": "同一階段有兩個角色，結果依角色 ID 排序。",
+      "input": {
+        "seasonTag": "S2",
+        "ordinal": 4,
+        "roles": {
+          "r3": {
+            "6": {
+              "desc": "角色拥有额外疲劳值<color=Highlight>（限S2第4阶段）</color>。",
+              "param": []
+            }
+          },
+          "r1": {
+            "6": {
+              "desc": "角色拥有额外疲劳值<color=Highlight>（限S2第4阶段）</color>。",
+              "param": []
+            }
+          }
+        }
+      },
+      "expected": [
+        "r1",
+        "r3"
+      ],
+      "status": "assumption"
+    }
+  ]
+}

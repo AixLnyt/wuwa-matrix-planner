@@ -1,0 +1,68 @@
+{
+  "schema": "wuwa-matrix-planner/fixtures/text@0",
+  "description": "增幅與角色強化的說明文字處理。字串都是虛構的。",
+  "cases": [
+    {
+      "id": "placeholders",
+      "desc": "造成伤害提升{0}，持续{1}秒。",
+      "param": [
+        "10%",
+        "5"
+      ],
+      "expected": "造成伤害提升10%，持续5秒。"
+    },
+    {
+      "id": "color-tag",
+      "desc": "额外疲劳值<color=Highlight>（限首阶段）</color>。",
+      "param": [],
+      "expected": "额外疲劳值（限首阶段）。"
+    },
+    {
+      "id": "newline",
+      "desc": "提升{0}。\n提升{1}。",
+      "param": [
+        "10%",
+        "20%"
+      ],
+      "expected": "提升10%。\n提升20%。"
+    },
+    {
+      "id": "missing-param",
+      "desc": "提升{2}。",
+      "param": [
+        "1"
+      ],
+      "expected": "提升{2}。"
+    },
+    {
+      "id": "repeated-placeholder",
+      "desc": "{0}和{0}",
+      "param": [
+        "5"
+      ],
+      "expected": "5和5"
+    },
+    {
+      "id": "te-tag",
+      "desc": "击败<te href=850022>坍缩核</te>后触发。",
+      "param": [],
+      "expected": "击败坍缩核后触发。"
+    },
+    {
+      "id": "size-and-italic-tags",
+      "desc": "<size=40><color=Title>普攻</color></size>\n造成<i>伤害</i>提升{0}。",
+      "param": [
+        "5%"
+      ],
+      "expected": "普攻\n造成伤害提升5%。"
+    },
+    {
+      "id": "non-numeric-placeholder",
+      "desc": "{TA}会回来。",
+      "param": [
+        "x"
+      ],
+      "expected": "{TA}会回来。"
+    }
+  ]
+}
