@@ -149,7 +149,7 @@ Rules are treated as swappable configuration instead of being hard-coded into th
 - Each character has a vigor allowance, each deployment costs 1, and an empty character can't deploy again
 - Once the allowance is used up, the character can't deploy for the rest of the stage, and it resets when the next stage starts with a version update
 - Stability Accords and Singularity Expansion count vigor independently, so a plan belongs to one mode
-- By default the designated healers (a short hand-kept list, currently six characters) have an allowance of 2 and everyone else has 1, and the list needs updating when a new healer arrives
+- By default the designated healers (a short hand-kept list, currently Shorekeeper, Verina, Baizhi, Buling, Mornye, and Suisui) have an allowance of 2 and everyone else has 1, and the list needs updating when a new healer arrives
 - Each stage has one "Emergency Agent" character with +1 vigor, read from the current stage's data
 - Individual characters can be adjusted by hand, going by the ⚡ number on the in-game character select screen
 - Checks: team isn't 3 characters, duplicate character in a team, character over their allowance, team without an Enhancement

@@ -149,6 +149,16 @@ def main():
         print(("PASS" if ok else "FAIL"), "extra", c["id"])
         if not ok:
             print("  expected:", c["expected"], "got:", got)
+    h = json.loads((HERE / "data" / "healers.json").read_text(encoding="utf-8"))
+    ids = [x["id"] for x in h["healers"]]
+    ok = (
+        len(ids) == len(set(ids))
+        and all(i.isdigit() for i in ids)
+        and all(x.get("zh") and x.get("en") and x.get("source") for x in h["healers"])
+        and h["vigor"] == 2
+    )
+    failed += not ok
+    print(("PASS" if ok else "FAIL"), "data healers.json", len(ids), "healers")
     print("failed:", failed)
     sys.exit(1 if failed else 0)
 

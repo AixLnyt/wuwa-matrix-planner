@@ -1,0 +1,43 @@
+{
+  "schema": "wuwa-matrix-planner/data/healers@0",
+  "description": "預設疲勞值 2 點的治療角色，手動維護。ID 與名稱來自 nanoka 的 character.json。新的治療角色出現時要更新。",
+  "vigor": 2,
+  "healers": [
+    {
+      "id": "1103",
+      "zh": "白芷",
+      "en": "Baizhi",
+      "source": "game8、BitTopup 攻略"
+    },
+    {
+      "id": "1209",
+      "zh": "莫宁",
+      "en": "Mornye",
+      "source": "BitTopup 攻略"
+    },
+    {
+      "id": "1307",
+      "zh": "卜灵",
+      "en": "Buling",
+      "source": "BitTopup 攻略"
+    },
+    {
+      "id": "1503",
+      "zh": "维里奈",
+      "en": "Verina",
+      "source": "game8、BitTopup 攻略"
+    },
+    {
+      "id": "1505",
+      "zh": "守岸人",
+      "en": "Shorekeeper",
+      "source": "game8、BitTopup 攻略"
+    },
+    {
+      "id": "1110",
+      "zh": "穗穗",
+      "en": "Suisui",
+      "source": "使用者在遊戲內確認 3.8 是 ⚡2，攻略沒列"
+    }
+  ]
+}
